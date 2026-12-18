@@ -1,214 +1,20 @@
+
 package week3;
+
 import java.util.ArrayList;
-final class Name {
-    private final String firstName;
-    private final String lastName;
-
-    public Name(String firstName, String lastName) {
-        this.firstName = firstName;
-        this.lastName = lastName;
-    }
-    public String getFirstName() {
-        return firstName;
-    }
-    public String getLastName() {
-        return lastName;
-    }
-    public String toString() {
-        return firstName + " " + lastName;
-    }
-}class ShreyaCompetitor {
-    private final int competitorID;
-    private Name name;
-    private String level;
-    private String country;
-
-    public ShreyaCompetitor(int competitorID, Name name,
-                            String level, String country) {
-        if (competitorID < 0) {
-            throw new IllegalArgumentException(
-                "Competitor ID cannot be negative."
-            );
-        }
-        this.competitorID = competitorID;
-        this.name = name;
-        setLevel(level);
-        this.country = country;
-    }
-    public int getCompetitorID() {
-        return competitorID;
-    }
-    public Name getName() {
-        return name;
-    }
-    public String getLevel() {
-        return level;
-    }
-    public String getCountry() {
-        return country;
-    }
-    public void setName(Name name) {
-        this.name = name;
-    }
-    public void setLevel(String level) {
-        if (level == null) {
-            throw new IllegalArgumentException(
-                "Level cannot be null."
-            );
-        }
-        if (level.equals("Beginner") ||
-            level.equals("Intermediate") ||
-            level.equals("Advanced")) {
-            this.level = level;
-        } else {
-            throw new IllegalArgumentException(
-                "Invalid competitor level."
-            );
-        }
-    }
-    public void setCountry(String country) {
-        this.country = country;
-    }
-    public double getOverallScore() {
-        return 0;
-    }
-    public double getOverallScore(double s1, double s2, double s3) {
-        return (s1 + s2 + s3) / 3;
-    }
-    public double getOverallScore(double[] scores) {
-        if (scores == null || scores.length != 3) {
-            throw new IllegalArgumentException(
-                "Exactly three scores are required."
-            );
-        }
-        double w1;
-        double w2;
-        double w3;
-
-        if (level.equals("Beginner")) {
-            w1 = 0.33;
-            w2 = 0.33;
-            w3 = 0.34;
-        } else if (level.equals("Intermediate")) {
-            w1 = 0.20;
-            w2 = 0.30;
-            w3 = 0.50;
-        } else {
-            w1 = 0.40;
-            w2 = 0.35;
-            w3 = 0.25;
-        }
-
-        return scores[0] * w1 +
-               scores[1] * w2 +
-               scores[2] * w3;
-    }
-
-    public void displayDetails() {
-        System.out.println("ID: " + competitorID);
-        System.out.println("Name: " + name);
-        System.out.println("Level: " + level);
-        System.out.println("Country: " + country);
-    }
-}
-
-class BeginnerCompetitor extends ShreyaCompetitor {
-    public BeginnerCompetitor(int id, Name name, String country) {
-        super(id, name, "Beginner", country);
-    }
-
-    
-    public double getOverallScore() {
-        return 40;
-    }
-}
-
-class IntermediateCompetitor extends ShreyaCompetitor {
-    public IntermediateCompetitor(int id, Name name, String country) {
-        super(id, name, "Intermediate", country);
-    }
-
-    
-    public double getOverallScore() {
-        return 70;
-    }
-}
-
-class AdvancedCompetitor extends ShreyaCompetitor {
-    public AdvancedCompetitor(int id, Name name, String country) {
-        super(id, name, "Advanced", country);
-    }
-
-    
-    public double getOverallScore() {
-        return 95;
-    }
-
-    public void extraTraining() {
-        System.out.println("Advanced extra training.");
-    }
-}
-
-class CompetitionRules {
-    public final void displayRules() {
-        System.out.println("Follow all competition rules.");
-    }
-}
-
-class AdvancedRules extends CompetitionRules {
-}
-
-class Competitor {
-    public double getOverallScore() {
-        return 50;
-    }
-
-    public String getFullDetails() {
-        return "Overall Score: " + getOverallScore();
-    }
-}
-
-class ArcheryCompetitor extends Competitor {
-    
-    public double getOverallScore() {
-        return 90;
-    }
-
-    public void practiceArchery() {
-        System.out.println("Practicing Archery.");
-    }
-}
-
-class EsportsCompetitor extends Competitor {
-    
-    public double getOverallScore() {
-        return 85;
-    }
-
-    public String getGamePlayed() {
-        return "Valorant";
-    }
-}
-
-class ShootingCompetitor extends Competitor {
-    
-    public double getOverallScore() {
-        return 88;
-    }
-
-    public void shootingPractice() {
-        System.out.println("Practicing Shooting.");
-    }
-}
 
 public class main {
 
     public static void main(String[] args) {
 
-        Name n = new Name("Shreya", "Tamang");
+        System.out.println("QUESTION 1 AND 2");
 
-        ShreyaCompetitor c1 =
-            new ShreyaCompetitor(101, n, "Beginner", "Nepal");
+        Name n1 = new Name("Shreya", "Tamang");
+
+        ShreyaCompetitor c1 = new ShreyaCompetitor(
+            101, n1, "Beginner", "Nepal",
+            40, 70, 95
+        );
 
         c1.displayDetails();
 
@@ -218,23 +24,35 @@ public class main {
         System.out.println("Updated Country: " + c1.getCountry());
         System.out.println("Updated Level: " + c1.getLevel());
 
-        try {
-            c1.setLevel("Expert");
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        }
+        c1.setLevel("Expert");
 
-        System.out.println("First Name: " + n.getFirstName());
-        System.out.println("Last Name: " + n.getLastName());
+        System.out.println();
 
-        ShreyaCompetitor beginner =
-            new BeginnerCompetitor(102, n, "Nepal");
+        System.out.println("QUESTION 3");
 
-        ShreyaCompetitor intermediate =
-            new IntermediateCompetitor(103, n, "Nepal");
+        Name n2 = new Name("Ram", "Sharma");
 
-        ShreyaCompetitor advanced =
-            new AdvancedCompetitor(104, n, "Nepal");
+        System.out.println("First Name: " + n2.getFirstName());
+        System.out.println("Last Name: " + n2.getLastName());
+
+        System.out.println();
+
+        System.out.println("QUESTION 4 AND 5");
+
+        ShreyaCompetitor beginner = new BeginnerCompetitor(
+            102, new Name("Hari", "Thapa"),
+            "Nepal", 50, 60, 70
+        );
+
+        ShreyaCompetitor intermediate = new IntermediateCompetitor(
+            103, new Name("Sita", "Rai"),
+            "Nepal", 60, 75, 80
+        );
+
+        ShreyaCompetitor advanced = new AdvancedCompetitor(
+            104, new Name("John", "Smith"),
+            "USA", 40, 70, 95
+        );
 
         System.out.println("Beginner Score: " +
                            beginner.getOverallScore());
@@ -245,106 +63,163 @@ public class main {
         System.out.println("Advanced Score: " +
                            advanced.getOverallScore());
 
-        ShreyaCompetitor c =
-            new AdvancedCompetitor(105, n, "Nepal");
-
-        System.out.println("Runtime Score: " +
-                           c.getOverallScore());
-
         System.out.println("Average Score: " +
-                           c.getOverallScore(80, 90, 100));
-
-        double[] scores = {80, 90, 100};
+                           c1.getOverallScore(40, 70, 95));
 
         System.out.println("Weighted Average: " +
-                           c.getOverallScore(scores));
+                           c1.getOverallScore(40, 70, 95, "Advanced"));
 
-        System.out.println("Final ID: " +
-                           c.getCompetitorID());
+        System.out.println();
 
-        AdvancedRules rules = new AdvancedRules();
+        System.out.println("QUESTION 6");
+
+        System.out.println("Final Competitor ID: " +
+                           c1.getCompetitorID());
+
+        System.out.println();
+
+        System.out.println("QUESTION 7");
+
+        CompetitionRules rules = new CompetitionRules();
+
         rules.displayRules();
 
-        ShreyaCompetitor upcast =
-            new AdvancedCompetitor(106, n, "Nepal");
+        System.out.println();
 
-        System.out.println(upcast.getOverallScore());
+        System.out.println("QUESTION 8");
 
-        Competitor archery = new ArcheryCompetitor();
+        ShreyaCompetitor c2 = new AdvancedCompetitor(
+            105, new Name("Amit", "Karki"),
+            "Nepal", 50, 80, 90
+        );
 
-        System.out.println(archery.getOverallScore());
-        ((ArcheryCompetitor) archery).practiceArchery();
+        System.out.println("Advanced Score: " +
+                           c2.getOverallScore());
+
+        System.out.println();
+
+        System.out.println("QUESTION 9");
+
+        Competitor a1 = new ArcheryCompetitor(
+            201, "Alex", "Nepal", 85
+        );
+
+        System.out.println(a1.getOverallScore());
+
+        System.out.println();
+
+        System.out.println("QUESTION 10");
+
+        Competitor a2 = new ArcheryCompetitor(
+            202, "Ram", "Nepal", 90
+        );
+
+        Competitor e1 = new EsportsCompetitor(
+            203, "John", "USA", "Valorant", 95
+        );
+
+        Competitor s1 = new ShootingCompetitor(
+            204, "Hari", "India", 88
+        );
 
         ArrayList<Competitor> competitors = new ArrayList<>();
 
-        Competitor a = new ArcheryCompetitor();
-        Competitor e = new EsportsCompetitor();
-        Competitor s = new ShootingCompetitor();
+        competitors.add(a2);
+        competitors.add(e1);
+        competitors.add(s1);
 
-        competitors.add(a);
-        competitors.add(e);
-        competitors.add(s);
-
-        for (Competitor competitor : competitors) {
-            System.out.println(competitor.getFullDetails());
+        for (Competitor c : competitors) {
+            System.out.println(c.getFullDetails());
         }
 
-        AdvancedCompetitor ac = (AdvancedCompetitor) c;
+        System.out.println();
+
+        System.out.println("QUESTION 11");
+
+        ShreyaCompetitor c3 = new AdvancedCompetitor(
+            106, new Name("Sam", "Lee"),
+            "Nepal", 70, 80, 90
+        );
+
+        AdvancedCompetitor ac = (AdvancedCompetitor) c3;
+
         ac.extraTraining();
 
-        for (Competitor competitor1 : competitors) {
+        System.out.println();
 
-            if (competitor1 instanceof ArcheryCompetitor) {
+        System.out.println("QUESTION 12");
+
+        for (Competitor c : competitors) {
+
+            if (c instanceof ArcheryCompetitor) {
 
                 ArcheryCompetitor ar =
-                    (ArcheryCompetitor) competitor1;
+                    (ArcheryCompetitor) c;
 
                 ar.practiceArchery();
 
-            } else if (competitor1 instanceof EsportsCompetitor) {
+            } else if (c instanceof EsportsCompetitor) {
 
                 EsportsCompetitor es =
-                    (EsportsCompetitor) competitor1;
+                    (EsportsCompetitor) c;
 
-                System.out.println(es.getGamePlayed());
+                System.out.println(
+                    "Game Played: " + es.getGamePlayed()
+                );
 
-            } else if (competitor1 instanceof ShootingCompetitor) {
+            } else if (c instanceof ShootingCompetitor) {
 
                 ShootingCompetitor sh =
-                    (ShootingCompetitor) competitor1;
+                    (ShootingCompetitor) c;
 
-                sh.shootingPractice();
+                sh.displayShootingEvent();
             }
         }
 
-        Competitor esports = new EsportsCompetitor();
+        System.out.println();
 
-        if (esports instanceof EsportsCompetitor) {
+        System.out.println("QUESTION 13");
 
-            EsportsCompetitor game =
-                (EsportsCompetitor) esports;
+        Competitor e2 = new EsportsCompetitor(
+            205, "David", "USA", "Minecraft", 92
+        );
 
-            System.out.println("Game Played: " +
-                               game.getGamePlayed());
+        if (e2 instanceof EsportsCompetitor) {
+
+            EsportsCompetitor esports =
+                (EsportsCompetitor) e2;
+
+            System.out.println(
+                "Game Played: " + esports.getGamePlayed()
+            );
         }
 
-        Competitor wrong = new ArcheryCompetitor();
+        System.out.println();
+
+        System.out.println("QUESTION 14");
+
+        Competitor a3 = new ArcheryCompetitor(
+            206, "Peter", "Nepal", 80
+        );
 
         try {
-            EsportsCompetitor incorrect =
-                (EsportsCompetitor) wrong;
 
-            System.out.println(incorrect.getGamePlayed());
+            EsportsCompetitor wrong =
+                (EsportsCompetitor) a3;
+
+            System.out.println(wrong.getGamePlayed());
 
         } catch (ClassCastException ex) {
 
-            System.out.println("ClassCastException handled!");
-
             System.out.println(
-                "ArcheryCompetitor cannot be converted " +
-                "into EsportsCompetitor."
+                "Cannot cast ArcheryCompetitor into EsportsCompetitor."
             );
         }
+
+        System.out.println();
+
+        System.out.println("WORKSHOP COMPLETED");
+
     }
 }
 
